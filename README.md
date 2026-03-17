@@ -4,8 +4,6 @@
 [![FHIR](https://img.shields.io/badge/FHIR-R4-E44D26)](https://www.hl7.org/fhir/)
 [![Docker](https://img.shields.io/badge/Docker-Compose-2496ED)](https://www.docker.com/)
 
-112學年度第1學期 [MI652L]「資訊管理專題」 - 取得FHIR資料庫的值
-
 ## 專案描述
 
 透過 Python 從本地 FHIR 資料庫取得醫療資料，使用 Docker Compose 架設 FHIR 伺服器。
@@ -24,16 +22,6 @@
 ### 備註
 
 FHIR 資料庫中，每筆資料都會有自己的 `id`，此 `id` 代表進入 FHIR 資料庫的順序。
-
-## 技術資訊
-
-| 項目 | 說明 |
-|------|------|
-| **語言** | Python |
-| **標準** | HL7 FHIR R4 |
-| **容器化** | Docker Compose |
-| **課程** | 資訊管理專題 (MI652L) |
-| **學期** | 112學年度第1學期 |
 
 ## 專案結構
 
