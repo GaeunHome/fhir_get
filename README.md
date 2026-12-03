@@ -12,7 +12,7 @@
 
 ### 不需使用公用伺服器
 
-1. 參照 `fhir_db` 資料夾內的 `docker-compose.yml`，將 `8080` 此 port 當作 FHIR 資料庫。
+1. 使用根目錄的 `docker-compose.yml` 啟動 HAPI FHIR 伺服器，以 `8080` 此 port 當作 FHIR 資料庫。
 2. 輸入 `http://localhost:8080/fhir`。
 
 ### 使用 Appointment 資料表
@@ -27,9 +27,10 @@ FHIR 資料庫中，每筆資料都會有自己的 `id`，此 `id` 代表進入 
 
 ```
 fhir_get/
-├── test.py                 # FHIR 資料取得主程式
-├── fhir_db/
-│   └── docker-compose.yml  # FHIR 伺服器容器設定
+├── src/
+│   └── get_appointments.py  # 讀取 FHIR Appointment 資料主程式
+├── docker-compose.yml       # FHIR 伺服器（HAPI FHIR）容器設定
+├── requirements.txt
 ├── .gitignore
 └── README.md
 ```
@@ -37,11 +38,12 @@ fhir_get/
 ## 快速開始
 
 ```bash
-# 啟動 FHIR 伺服器
-cd fhir_db
-docker-compose up -d
+# 安裝套件
+pip install -r requirements.txt
+
+# 啟動 FHIR 伺服器（第一次啟動需等待約 1 分鐘）
+docker compose up -d
 
 # 執行取值程式
-cd ..
-python test.py
+python src/get_appointments.py
 ```

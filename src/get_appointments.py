@@ -5,12 +5,14 @@ def read_fhir_appointments():
     response = requests.get(url)
     fhir_data = response.json()
 
-    # 獲得FHIR Appointment數據中的值
-    for entry in fhir_data['entry']:
-        appointment_description = entry['resource']['description']
-        appointment_start = entry['resource']['start']
-        appointment_end = entry['resource']['end']
-        participant_actor_reference = entry['resource']['participant'][0]['actor']['reference']
+    # 獲得FHIR Appointment數據中的值（沒有資料時 Bundle 不含 entry；description 等欄位為選填）
+    if 'entry' not in fhir_data:
+        print("FHIR 資料庫中沒有 Appointment 資料")
+    for entry in fhir_data.get('entry', []):
+        appointment_description = entry['resource'].get('description')
+        appointment_start = entry['resource'].get('start')
+        appointment_end = entry['resource'].get('end')
+        participant_actor_reference = entry['resource']['participant'][0].get('actor', {}).get('reference')
 
         # 印出所有Appointment
         print("Appointment Description:", appointment_description)
