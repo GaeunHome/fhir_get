@@ -28,7 +28,7 @@ src/get_appointments.py ──────┘
 | 元件 | 說明 |
 |------|------|
 | `docker-compose.yml` | 使用官方映像檔 `hapiproject/hapi`，對外開放 `8080` port，資料存在 Docker volume `hapi-data`，容器重開資料仍會保留。 |
-| `src/get_appointments.py` | 呼叫 `GET /fhir/Appointment`，從 Bundle 的 `entry` 取出每筆 Appointment 的 `description`、`start`、`end` 與第一位參與者的 `actor.reference`（例如 `Patient/1`）。 |
+| `src/get_appointments.py` | 呼叫 `GET /fhir/Appointment`，從 Bundle 的 `entry` 取出每筆 Appointment 的 `description`、`start`、`end` 與第一位參與者的 `actor.reference`（例如 `Patient/1`）；搜尋結果有分頁時，依 Bundle `link` 中 `relation` 為 `next` 的網址讀完所有分頁。 |
 
 ### 讀取的欄位
 
